@@ -13,6 +13,11 @@
         "phpunit/phpunit": "^12.5",
         "rector/rector": "^2.9"
     },
+    "autoload": {
+        "psr-4": {
+            "Oxmark\\": "src/"
+        }
+    },
     "scripts": {
         "lint": [
             "@composer validate --strict @no_additional_args",
