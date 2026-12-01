@@ -1,0 +1,66 @@
+name: Update extension
+
+# Opens a pull request that raises the ext-oxmark requirement whenever
+# oxmark/oxmark-php-ext publishes a new GitHub release.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-extension
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: deps/ext-oxmark
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the latest extension release
+        id: release
+        run: |
+          if ! tag=$(gh api repos/oxmark/oxmark-php-ext/releases/latest --jq .tag_name 2>/dev/null); then
+            echo "No release of oxmark/oxmark-php-ext yet."
+            exit 0
+          fi
+          version=${tag#v}
+          current=$(jq -r '.require["ext-oxmark"]' composer.json)
+          wanted="^$version"
+          echo "Latest release: $tag, required: $current"
+          if [ "$current" = "$wanted" ]; then
+            exit 0
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "constraint=$wanted" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        if: steps.release.outputs.constraint != ''
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          CONSTRAINT: ${{ steps.release.outputs.constraint }}
+        run: |
+          sed -i -E "s/(\"ext-oxmark\": *\")[^\"]*\"/\1${CONSTRAINT}\"/" composer.json
+          test "$(jq -r '.require["ext-oxmark"]' composer.json)" = "$CONSTRAINT"
+
+          title="build(deps): require ext-oxmark $CONSTRAINT"
+          body="Raises the extension requirement to [oxmark-php-ext v$VERSION](https://github.com/oxmark/oxmark-php-ext/releases/tag/v$VERSION)."
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -am "$title"
+          git push --force origin "$BRANCH"
+
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$title" --body "$body"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body "$body"
+          fi
