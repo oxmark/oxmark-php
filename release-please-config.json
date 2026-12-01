@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/v17.6.0/schemas/config.json",
+  "bootstrap-sha": "19351c765d870b221237df8b62d1387b7b51a224",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "oxmark/oxmark",
+      "include-component-in-tag": false,
+      "changelog-sections": [
+        { "type": "feat", "section": "Features" },
+        { "type": "fix", "section": "Bug Fixes" },
+        { "type": "perf", "section": "Performance Improvements" },
+        { "type": "revert", "section": "Reverts" },
+        { "type": "build", "section": "Build" }
+      ]
+    }
+  }
+}

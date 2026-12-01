@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -64,3 +65,6 @@ jobs:
           else
             gh pr create --base main --head "$BRANCH" --title "$title" --body "$body"
           fi
+
+          # Pushes made with GITHUB_TOKEN do not trigger pull_request runs.
+          gh workflow run ci.yml --ref "$BRANCH" -f extension-ref="v$VERSION"
