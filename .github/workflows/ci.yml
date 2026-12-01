@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Pull requests opened with GITHUB_TOKEN (update-extension.yml) do not
+  # trigger pull_request runs, so that workflow dispatches this one instead.
+  workflow_dispatch:
+    inputs:
+      extension-ref:
+        description: oxmark-php-ext ref to build (defaults to its latest release, then main)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}
+    # ext-php-rs bindgen fails with the libclang of ubuntu-26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.4", "8.5"]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # The library and the extension are checked out side by side so that
+      # the lint scripts, which scan the library root, never see the extension.
+      - uses: actions/checkout@v4
+        with:
+          path: lib
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer, phpize, php-config
+          coverage: none
+
+      - name: Pick the extension version
+        id: extension
+        env:
+          REF: ${{ inputs.extension-ref }}
+        run: |
+          if [ -z "$REF" ]; then
+            REF=$(gh api repos/oxmark/oxmark-php-ext/releases/latest --jq .tag_name 2>/dev/null) || REF=main
+          fi
+          echo "Building oxmark-php-ext at $REF"
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: oxmark/oxmark-php-ext
+          ref: ${{ steps.extension.outputs.ref }}
+          path: ext
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ext -> target/phpize
+          key: php-${{ matrix.php }}
+
+      - name: Build and enable the extension
+        working-directory: ext
+        run: |
+          phpize
+          ./configure --with-php-config="$(command -v php-config)"
+          make
+          echo "extension=$PWD/modules/oxmark.so" | sudo tee "$(php -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')/90-oxmark.ini"
+          php --ri oxmark
+
+      - name: Install the dependencies
+        working-directory: lib
+        run: composer update --no-interaction --no-progress
+      - name: Lint
+        working-directory: lib
+        run: composer lint
+      - name: Test
+        working-directory: lib
+        run: composer test
