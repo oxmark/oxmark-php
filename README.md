@@ -1,9 +1,62 @@
-# oxmark-php
+# oxmark
+
+Markdown rendering for PHP with inline Mermaid diagrams and Shiki syntax highlighting, powered by the native [`oxmark`](https://github.com/oxmark/oxmark-php-ext) extension.
+
+## Installation
+
+Install the extension first (see its [README](https://github.com/oxmark/oxmark-php-ext#readme)), check that `php --ri oxmark` lists it, then:
+
+```sh
+composer require oxmark/oxmark
+```
+
+## Usage
+
+```php
+use Oxmark\Oxmark;
+
+$page = Oxmark::render($markdown);
+
+echo $page->html;            // the HTML, sanitized
+$page->frontmatter();        // the YAML front matter as an array
+$page->headings;             // list<Oxmark\Heading>, for a table of contents
+```
+
+Code blocks are highlighted with the grammars embedded in the extension and the GitHub light and dark themes, and Mermaid fences become inline SVG. Rendering the same Markdown always gives the same HTML.
+
+Pass options to change the syntax or the output. Build a `Renderer` once and reuse it:
+
+```php
+use Oxmark\{MermaidMode, Preset, RenderOptions, Renderer};
+
+$renderer = new Renderer(new RenderOptions(
+    preset: Preset::Gfm,
+    footnotes: true,
+    mermaid: MermaidMode::Component,
+));
+$page = $renderer->render($markdown);
+```
+
+| Option | Default |
+| --- | --- |
+| `preset`: `Preset::Comark`, `Gfm` or `CommonMark` | `Comark` |
+| `tables`, `strikethrough`, `tasklists`, `autolinks`, `headingIds`, `nestedHeadingIds`, `footnotes`, `components`, `attributes`, `frontmatter`, `alerts`, `html`: turn one syntax extension on or off | from the preset |
+| `style`: `HtmlStyle::Comark` or `CommonMark` | `Comark` |
+| `rawHtml`: `RawHtml::Escape`, `Omit` or `Allow` | `Escape` |
+| `sanitize`, `tagfilter`, `unwrap` | `true` |
+| `dangerousUrls`: keep `javascript:` and similar URLs | `false` |
+| `mermaid`: `MermaidMode::Svg`, `Component` or `Off` | `Svg` |
+| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
+| `highlight`: highlight code blocks | `true` |
+| `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones | none |
+
+Only turn off `sanitize`, or turn on `dangerousUrls` or `RawHtml::Allow`, for trusted Markdown. Invalid options and invalid UTF-8 throw `ValueError`.
+
+`Oxmark::toHtml()` is the lower-level call of `ext-oxmark` 0.1: it returns only the HTML and highlights only with a catalog.
 
 ## Development
 
-Use PHP 8.4 or 8.5 and Composer 2.8 or later on macOS or Linux. Enable Oxmark 0.1.x in that PHP CLI before running `composer install`.
+Use PHP 8.4 or 8.5 and Composer 2.8 or later on macOS or Linux. Build the extension from source ([instructions](https://github.com/oxmark/oxmark-php-ext#build-and-verify-from-source)), enable it in that PHP CLI, then run `composer install`.
 
-The tagged Oxmark extension v0.1.0 targets PHP 8.6. For PHP 8.4 or 8.5, follow the [extension source build instructions](https://github.com/oxmark/oxmark-php-ext/blob/56bd17528e78e129299d39846627b39fa2f8b06c/README.md#build-and-verify-from-source).
-
-Options passed after `composer lint --` go to PHPStan.
+- `composer lint` validates the manifest, checks PSR-12 formatting and runs PHPStan at level max. Options passed after `composer lint --` go to PHPStan.
+- `composer test` runs PHPUnit.
