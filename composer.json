@@ -4,7 +4,7 @@
     "type": "library",
     "license": "Apache-2.0",
     "require": {
-        "ext-oxmark": "^0.1",
+        "ext-oxmark": "^0.2.0",
         "php": ">=8.4"
     },
     "require-dev": {
