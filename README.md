@@ -1,4 +1,9 @@
-# oxmark
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oxmark/oxmark-php/main/.github/assets/banner-dark.png">
+    <img alt="oxmark" src="https://raw.githubusercontent.com/oxmark/oxmark-php/main/.github/assets/banner-light.png" width="100%">
+  </picture>
+</h1>
 
 Markdown rendering for PHP with inline Mermaid diagrams and Shiki syntax highlighting, powered by the native [`oxmark`](https://github.com/oxmark/oxmark-php-ext) extension.
 
@@ -78,3 +83,7 @@ Use PHP 8.4 or 8.5 and Composer 2.8 or later on macOS or Linux. Build the extens
 
 - `composer lint` validates the manifest, checks PSR-12 formatting and runs PHPStan at level max. Options passed after `composer lint --` go to PHPStan.
 - `composer test` runs PHPUnit.
+
+---
+
+Oxmark is maintained by [Cigalis](https://cigalis.fr).
