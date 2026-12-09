@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/oxmark/oxmark-php/compare/v0.3.0...v0.3.1) (2026-12-09)
+
+
+### Build
+
+* **deps:** require ext-oxmark ^0.3.0 ([#8](https://github.com/oxmark/oxmark-php/issues/8)) ([66055de](https://github.com/oxmark/oxmark-php/commit/66055de571e280e77cebb29b50e14d85b66d8a5d))
+
 ## [0.3.0](https://github.com/oxmark/oxmark-php/compare/v0.2.0...v0.3.0) (2026-12-06)
 
 
