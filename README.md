@@ -2,6 +2,24 @@
 
 Markdown rendering for PHP with inline Mermaid diagrams and Shiki syntax highlighting, powered by the native [`oxmark`](https://github.com/oxmark/oxmark-php-ext) extension.
 
+## Performance
+
+The rendering runs in the native extension. On 232 real-world READMEs
+(964 KB), it renders GitHub Flavored Markdown **32 times faster than
+league/commonmark** and **5 times faster than Parsedown**; on a short
+document, 57 and 5.7 times faster. PHP 8.3 with OPcache and the tracing JIT
+on for every engine, same machine:
+
+| Input | oxmark, GFM preset | league/commonmark 2.10, GFM | Parsedown 1.7 |
+| --- | ---: | ---: | ---: |
+| 232 READMEs, 964 KB | 7.8 ms | 250 ms | 40 ms |
+| Short document (143 bytes) ×1000 | 2.6 ms | 149 ms | 14.7 ms |
+
+oxmark also highlights code and renders Mermaid diagrams, which neither
+library does. The [extension's README](https://github.com/oxmark/oxmark-php-ext#performance)
+has the full tables, the gains of the 2026-12-08 optimizations (up to ×3.4
+on highlighted code) and the scripts to rerun them.
+
 ## Installation
 
 Install the extension first (see its [README](https://github.com/oxmark/oxmark-php-ext#readme)), check that `php --ri oxmark` lists it, then:
