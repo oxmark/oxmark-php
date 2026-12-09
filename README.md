@@ -83,3 +83,7 @@ Use PHP 8.4 or 8.5 and Composer 2.8 or later on macOS or Linux. Build the extens
 
 - `composer lint` validates the manifest, checks PSR-12 formatting and runs PHPStan at level max. Options passed after `composer lint --` go to PHPStan.
 - `composer test` runs PHPUnit.
+
+---
+
+Oxmark is maintained by [Cigalis](https://cigalis.fr).
