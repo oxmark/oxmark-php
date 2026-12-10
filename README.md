@@ -72,8 +72,31 @@ $page = $renderer->render($markdown);
 | `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
 | `highlight`: highlight code blocks | `true` |
 | `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones | none |
+| `transformers`: list of `Transformer` cases for code annotations, see below | `[]` |
 
 Only turn off `sanitize`, or turn on `dangerousUrls` or `RawHtml::Allow`, for trusted Markdown. Invalid options and invalid UTF-8 throw `ValueError`.
+
+### Code annotations
+
+Shiki's notation comments annotate highlighted code blocks, as with `@shikijs/transformers` in Comark. They are off by default, as in Comark:
+
+```php
+use Oxmark\{RenderOptions, Renderer, Transformer};
+
+$renderer = new Renderer(new RenderOptions(transformers: Transformer::notations()));
+```
+
+`Transformer::notations()` enables all four comment notations; pick cases to enable fewer:
+
+| Case | Comment | Line classes |
+| --- | --- | --- |
+| `Transformer::NotationDiff` | `// [!code ++]`, `// [!code --]` | `diff add`, `diff remove` |
+| `Transformer::NotationHighlight` | `// [!code highlight]`, `// [!code hl:3]` | `highlighted` |
+| `Transformer::NotationFocus` | `// [!code focus]` | `focused` |
+| `Transformer::NotationErrorLevel` | `// [!code error]`, `warning`, `info` | `highlighted error`... |
+| `Transformer::MetaHighlight` | `{1,3-5}` in the rest of the info string, such as `lines={1,3}` | `highlighted` |
+
+The comments are removed, a line holding only a comment is dropped, and the `<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style these classes as the [Shiki documentation](https://shiki.style/packages/transformers) shows. Inline code is not annotated.
 
 `Oxmark::toHtml()` is the lower-level call of `ext-oxmark` 0.1: it returns only the HTML and highlights only with a catalog.
 

@@ -14,6 +14,7 @@ final readonly class RenderOptions
     /**
      * @param array<string, array<string, mixed>>|null $catalog Your own grammars, replacing the embedded ones (see the extension's README)
      * @param (\Closure(string): string)|null $loadGrammar Returns the Shiki registration JSON of a catalog grammar
+     * @param list<Transformer> $transformers Shiki line transformers for code annotations such as `// [!code ++]`; none by default
      */
     public function __construct(
         public Preset $preset = Preset::Comark,
@@ -42,9 +43,28 @@ final readonly class RenderOptions
         public ?array $catalog = null,
         public ?\Closure $loadGrammar = null,
         public bool $autoDetect = false,
+        public array $transformers = [],
     ) {
         if (($catalog === null) !== ($loadGrammar === null)) {
             throw new \ValueError('Pass both catalog and loadGrammar to use your own grammars');
+        }
+        self::checkTransformers($transformers);
+    }
+
+    /**
+     * Rejects what the PHPDoc type of `$transformers` cannot enforce.
+     *
+     * @param array<mixed> $transformers
+     */
+    private static function checkTransformers(array $transformers): void
+    {
+        if (!array_is_list($transformers)) {
+            throw new \ValueError('transformers must be a list of Oxmark\Transformer');
+        }
+        foreach ($transformers as $transformer) {
+            if (!$transformer instanceof Transformer) {
+                throw new \ValueError('transformers must be a list of Oxmark\Transformer');
+            }
         }
     }
 
@@ -88,6 +108,12 @@ final readonly class RenderOptions
         }
         if ($this->idPrefix !== null) {
             $options['id_prefix'] = $this->idPrefix;
+        }
+        if ($this->transformers !== []) {
+            $options['transformers'] = array_map(
+                static fn (Transformer $transformer): string => $transformer->value,
+                $this->transformers,
+            );
         }
         if ($this->catalog !== null) {
             $options['catalog'] = $this->catalog;
