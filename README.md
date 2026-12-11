@@ -7,6 +7,8 @@
 
 Markdown rendering for PHP with inline Mermaid diagrams and Shiki syntax highlighting, powered by the native [`oxmark`](https://github.com/oxmark/oxmark-php-ext) extension.
 
+**Documentation:** [oxmark.cigalis.fr](https://oxmark.cigalis.fr/php/library), with migration guides from [league/commonmark](https://oxmark.cigalis.fr/migrate/league-commonmark) and [Parsedown](https://oxmark.cigalis.fr/migrate/parsedown).
+
 ## Performance
 
 The rendering runs in the native extension. On 232 real-world READMEs
