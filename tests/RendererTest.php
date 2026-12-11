@@ -10,6 +10,7 @@ use Oxmark\Oxmark;
 use Oxmark\Preset;
 use Oxmark\RenderOptions;
 use Oxmark\Renderer;
+use Oxmark\Transformer;
 use PHPUnit\Framework\TestCase;
 
 final class RendererTest extends TestCase
@@ -37,6 +38,34 @@ final class RendererTest extends TestCase
 
         self::assertStringContainsString('class="shiki', Oxmark::render($code)->html);
         self::assertStringNotContainsString('shiki', Oxmark::render($code, new RenderOptions(highlight: false))->html);
+    }
+
+    public function testAnnotatesCodeWithTransformers(): void
+    {
+        $code = "```ts\nconst a = 1 // [!code ++]\n// [!code focus]\nlet b // [!code error]\n```\n";
+
+        self::assertStringContainsString('[!code ++]', Oxmark::render($code)->html);
+        $html = Oxmark::render($code, new RenderOptions(transformers: Transformer::notations()))->html;
+        self::assertStringNotContainsString('[!code', $html);
+        self::assertStringContainsString('has-diff has-focused has-highlighted', $html);
+        self::assertStringContainsString('<span class="line diff add"', $html);
+        self::assertStringContainsString('<span class="line focused highlighted error"', $html);
+        $diff = Oxmark::render($code, new RenderOptions(transformers: [Transformer::NotationDiff]))->html;
+        self::assertStringContainsString('[!code focus]', $diff);
+    }
+
+    public function testRejectsInvalidTransformers(): void
+    {
+        $this->expectException(\ValueError::class);
+        new RenderOptions(transformers: ['notation-diff']);
+    }
+
+    public function testSendsTransformerNames(): void
+    {
+        $options = new RenderOptions(transformers: [Transformer::NotationFocus, Transformer::MetaHighlight]);
+
+        self::assertSame(['notation-focus', 'meta-highlight'], $options->toArray()['transformers']);
+        self::assertArrayNotHasKey('transformers', (new RenderOptions())->toArray());
     }
 
     public function testAppliesSyntaxOptions(): void
