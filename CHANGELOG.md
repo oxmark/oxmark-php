@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/oxmark/oxmark-php/compare/v0.3.1...v0.4.0) (2026-12-11)
+
+
+### Features
+
+* add a typed transformers option for Shiki code annotations ([#11](https://github.com/oxmark/oxmark-php/issues/11)) ([f464260](https://github.com/oxmark/oxmark-php/commit/f4642604a786503f96c8e239de0b31dd8fa23cd0))
+
 ## [0.3.1](https://github.com/oxmark/oxmark-php/compare/v0.3.0...v0.3.1) (2026-12-09)
 
 
