@@ -11,21 +11,21 @@ Markdown rendering for PHP with inline Mermaid diagrams and Shiki syntax highlig
 
 ## Performance
 
-The rendering runs in the native extension. On 232 real-world READMEs
-(964 KB), it renders GitHub Flavored Markdown **32 times faster than
-league/commonmark** and **5 times faster than Parsedown**; on a short
-document, 57 and 5.7 times faster. PHP 8.3 with OPcache and the tracing JIT
-on for every engine, same machine:
+The rendering runs in the native extension. On 214 real-world READMEs
+(899 KB), it renders GitHub Flavored Markdown **29 times faster than
+league/commonmark** and **8 times faster than Parsedown**; on a short
+document, 55 and 8 times faster. Extension 0.4.0, PHP 8.3 with OPcache and
+the tracing JIT on for every engine, same machine, 2026-12-12:
 
-| Input | oxmark, GFM preset | league/commonmark 2.10, GFM | Parsedown 1.7 |
+| Input | oxmark, GFM preset | league/commonmark 2.10, GFM | Parsedown 1.8 |
 | --- | ---: | ---: | ---: |
-| 232 READMEs, 964 KB | 7.8 ms | 250 ms | 40 ms |
-| Short document (143 bytes) ×1000 | 2.6 ms | 149 ms | 14.7 ms |
+| 214 READMEs, 899 KB | 9.7 ms | 285 ms | 75 ms |
+| Short document (143 bytes) ×1000 | 3.7 ms | 207 ms | 30 ms |
 
 oxmark also highlights code and renders Mermaid diagrams, which neither
 library does. The [extension's README](https://github.com/oxmark/oxmark-php-ext#performance)
-has the full tables, the gains of the 2026-12-08 optimizations (up to ×3.4
-on highlighted code) and the scripts to rerun them.
+has the full tables, the gains of oxlight 0.2.0 (×3.0 on highlighted code,
+once the extension moves to it) and the scripts to rerun them.
 
 ## Installation
 
