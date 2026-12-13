@@ -16,6 +16,11 @@ final readonly class RenderResult
         public ?string $frontmatterJson,
         /** The top-level headings, in document order, for a table of contents. */
         public array $headings,
+        /**
+         * The stylesheet of {@see Transformer::StyleToClass}'s classes, or
+         * null when that transformer is off.
+         */
+        public ?string $css = null,
     ) {
     }
 

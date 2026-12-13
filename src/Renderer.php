@@ -38,6 +38,6 @@ final readonly class Renderer
             $headings[] = new Heading($heading['level'], $heading['id'], $heading['text']);
         }
 
-        return new RenderResult($result['html'], $result['frontmatter'], $headings);
+        return new RenderResult($result['html'], $result['frontmatter'], $headings, $result['css']);
     }
 }
