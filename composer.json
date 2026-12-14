@@ -10,7 +10,7 @@
         "source": "https://github.com/oxmark/oxmark-php"
     },
     "require": {
-        "ext-oxmark": "^0.4.0",
+        "ext-oxmark": "^0.5.0",
         "php": ">=8.4"
     },
     "require-dev": {

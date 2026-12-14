@@ -54,6 +54,21 @@ final class RendererTest extends TestCase
         self::assertStringContainsString('[!code focus]', $diff);
     }
 
+    public function testRendersTheOtherTransformers(): void
+    {
+        $code = "```ts\nconst a = 1 // [!code word:a]\nconst b = 2\n```\n";
+
+        $page = Oxmark::render($code, new RenderOptions(transformers: [Transformer::NotationHighlightWord, Transformer::RenderLineNumber]));
+        self::assertStringContainsString('class="highlighted-word">a</span>', $page->html);
+        self::assertStringContainsString('<span class="line-number">2</span>', $page->html);
+        self::assertNull($page->css);
+
+        $page = Oxmark::render($code, new RenderOptions(transformers: [Transformer::StyleToClass]));
+        self::assertStringNotContainsString('style="', $page->html);
+        self::assertSame(1, preg_match('/<span class="(__shiki_\w+)">const/', $page->html, $match));
+        self::assertStringContainsString(".{$match[1]}{color:#D73A49;--shiki-dark:#F97583}", (string) $page->css);
+    }
+
     public function testRejectsInvalidTransformers(): void
     {
         $this->expectException(\ValueError::class);
