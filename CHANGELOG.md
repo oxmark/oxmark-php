@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/oxmark/oxmark-php/compare/v0.4.0...v0.5.0) (2026-12-14)
+
+
+### Features
+
+* support all 14 Shiki transformers of ext-oxmark 0.5 ([#15](https://github.com/oxmark/oxmark-php/issues/15)) ([d94264c](https://github.com/oxmark/oxmark-php/commit/d94264c813ab2fafe2c53316415de1f473b31219))
+
 ## [0.4.0](https://github.com/oxmark/oxmark-php/compare/v0.3.1...v0.4.0) (2026-12-11)
 
 
