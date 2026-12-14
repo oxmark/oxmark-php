@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/oxmark/oxmark-php/compare/v0.5.0...v0.6.0) (2026-12-14)
+
+
+### Features
+
+* require ext-oxmark 0.6 ([#17](https://github.com/oxmark/oxmark-php/issues/17)) ([01fbfac](https://github.com/oxmark/oxmark-php/commit/01fbfacd9909592b3c52143af68d72520bf5ea0c))
+
 ## [0.5.0](https://github.com/oxmark/oxmark-php/compare/v0.4.0...v0.5.0) (2026-12-14)
 
 
