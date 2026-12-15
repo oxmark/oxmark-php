@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Oxmark\Tests;
 
 use Oxmark\Heading;
+use Oxmark\HtmlStyle;
 use Oxmark\MermaidMode;
 use Oxmark\Oxmark;
 use Oxmark\Preset;
+use Oxmark\RawHtml;
 use Oxmark\RenderOptions;
 use Oxmark\Renderer;
 use Oxmark\Transformer;
@@ -110,5 +112,60 @@ final class RendererTest extends TestCase
     {
         $this->expectException(\ValueError::class);
         Oxmark::render('x', new RenderOptions(idPrefix: '"><b>'));
+    }
+
+    public function testHighlightOffAlsoTurnsOffTheCatalog(): void
+    {
+        $grammar = '{"name":"demo","scopeName":"source.demo","patterns":[{"match":"wake","name":"keyword.control.demo"}]}';
+        $catalog = ['demo' => ['sha256' => hash('sha256', $grammar)]];
+        $loader = static fn (string $name): string => $grammar;
+        $code = "```demo\nwake\n```\n";
+
+        self::assertStringContainsString('class="shiki', Oxmark::render($code, new RenderOptions(catalog: $catalog, loadGrammar: $loader))->html);
+        $options = new RenderOptions(highlight: false, catalog: $catalog, loadGrammar: $loader);
+        self::assertArrayNotHasKey('catalog', $options->toArray());
+        self::assertStringNotContainsString('shiki', Oxmark::render($code, $options)->html);
+    }
+
+    public function testRejectsAutoDetectWithoutACatalog(): void
+    {
+        $this->expectException(\ValueError::class);
+        new RenderOptions(autoDetect: true);
+    }
+
+    public function testTheExtensionAcceptsEveryOption(): void
+    {
+        $grammar = '{"name":"demo","scopeName":"source.demo","patterns":[]}';
+        $options = new RenderOptions(
+            preset: Preset::Gfm,
+            tables: true,
+            strikethrough: true,
+            tasklists: true,
+            autolinks: true,
+            headingIds: true,
+            nestedHeadingIds: true,
+            footnotes: true,
+            components: true,
+            attributes: true,
+            frontmatter: true,
+            alerts: true,
+            html: true,
+            style: HtmlStyle::CommonMark,
+            rawHtml: RawHtml::Omit,
+            sanitize: false,
+            dangerousUrls: true,
+            tagfilter: false,
+            unwrap: false,
+            mermaid: MermaidMode::Off,
+            idPrefix: 'doc',
+            highlight: true,
+            catalog: ['demo' => ['sha256' => hash('sha256', $grammar)]],
+            loadGrammar: static fn (string $name): string => $grammar,
+            autoDetect: true,
+            transformers: [Transformer::NotationDiff],
+        );
+
+        self::assertCount(26, $options->toArray());
+        self::assertStringContainsString('<h1', Oxmark::render('# x', $options)->html);
     }
 }

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       extension-ref:
-        description: oxmark-php-ext ref to build (defaults to its latest release, then main)
+        description: oxmark-php-ext ref to build (defaults to the version composer.json requires)
         required: false
 
 permissions:
@@ -24,8 +24,6 @@ jobs:
       fail-fast: false
       matrix:
         php: ["8.4", "8.5"]
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       # The library and the extension are checked out side by side so that
       # the lint scripts, which scan the library root, never see the extension.
@@ -44,8 +42,10 @@ jobs:
         env:
           REF: ${{ inputs.extension-ref }}
         run: |
+          # update-extension.yml keeps the requirement at ^X.Y.Z of the latest
+          # extension release, so vX.Y.Z is the extension this commit targets.
           if [ -z "$REF" ]; then
-            REF=$(gh api repos/oxmark/oxmark-php-ext/releases/latest --jq .tag_name 2>/dev/null) || REF=main
+            REF=v$(jq -r '.require["ext-oxmark"]' lib/composer.json | sed 's/^\^//')
           fi
           echo "Building oxmark-php-ext at $REF"
           echo "ref=$REF" >> "$GITHUB_OUTPUT"

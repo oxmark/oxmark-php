@@ -73,8 +73,8 @@ $page = $renderer->render($markdown);
 | `dangerousUrls`: keep `javascript:` and similar URLs | `false` |
 | `mermaid`: `MermaidMode::Svg`, `Component` or `Off` | `Svg` |
 | `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
-| `highlight`: highlight code blocks | `true` |
-| `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones | none |
+| `highlight`: highlight code blocks, with the embedded grammars or your catalog | `true` |
+| `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones; `autoDetect` needs a catalog | none |
 | `transformers`: list of `Transformer` cases for code annotations, see below | `[]` |
 
 Only turn off `sanitize`, or turn on `dangerousUrls` or `RawHtml::Allow`, for trusted Markdown. Invalid options and invalid UTF-8 throw `ValueError`.

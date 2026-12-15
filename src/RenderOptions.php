@@ -48,6 +48,9 @@ final readonly class RenderOptions
         if (($catalog === null) !== ($loadGrammar === null)) {
             throw new \ValueError('Pass both catalog and loadGrammar to use your own grammars');
         }
+        if ($autoDetect && $catalog === null) {
+            throw new \ValueError('autoDetect needs catalog and loadGrammar');
+        }
         self::checkTransformers($transformers);
     }
 
@@ -115,7 +118,7 @@ final readonly class RenderOptions
                 $this->transformers,
             );
         }
-        if ($this->catalog !== null) {
+        if ($this->highlight && $this->catalog !== null) {
             $options['catalog'] = $this->catalog;
             $options['load_grammar'] = $this->loadGrammar;
         }
