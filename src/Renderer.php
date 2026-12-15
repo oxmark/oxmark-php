@@ -21,9 +21,6 @@ final readonly class Renderer
 
     public function __construct(RenderOptions $options = new RenderOptions())
     {
-        if (!\function_exists('oxmark_render')) {
-            throw new \LogicException('Oxmark\Renderer needs ext-oxmark 0.2 or later, with oxmark_render()');
-        }
         $this->options = $options->toArray();
     }
 
