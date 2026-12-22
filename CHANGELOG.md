@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.1](https://github.com/oxmark/oxmark-php/compare/v0.6.0...v0.6.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* honor highlight with a catalog and reject autoDetect without one ([#19](https://github.com/oxmark/oxmark-php/issues/19)) ([b2b23b7](https://github.com/oxmark/oxmark-php/commit/b2b23b7541ea306eb92c448cc7da3caeca035d91))
+
+
+### Build
+
+* **deps:** require ext-oxmark ^0.6.2 ([#22](https://github.com/oxmark/oxmark-php/issues/22)) ([ea99a5f](https://github.com/oxmark/oxmark-php/commit/ea99a5f57056dfd9a436cf7ba63d19cbb9da1004))
+
 ## [0.6.0](https://github.com/oxmark/oxmark-php/compare/v0.5.0...v0.6.0) (2026-12-14)
 
 
