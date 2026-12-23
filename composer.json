@@ -17,7 +17,11 @@
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.3",
         "phpunit/phpunit": "^12.5",
-        "rector/rector": "^2.9"
+        "rector/rector": "^2.9",
+        "twig/markdown-extra": "^3.13"
+    },
+    "suggest": {
+        "twig/markdown-extra": "To render Twig's markdown_to_html filter with Oxmark\\TwigMarkdown"
     },
     "autoload": {
         "psr-4": {
