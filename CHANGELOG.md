@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/oxmark/oxmark-php/compare/v0.6.1...v0.7.0) (2026-12-23)
+
+
+### Features
+
+* add a Twig markdown_to_html adapter ([#23](https://github.com/oxmark/oxmark-php/issues/23)) ([08c823c](https://github.com/oxmark/oxmark-php/commit/08c823c7b6b045dada62ef715b9bee22ae4591e3))
+
 ## [0.6.1](https://github.com/oxmark/oxmark-php/compare/v0.6.0...v0.6.1) (2026-12-22)
 
 
