@@ -119,6 +119,20 @@ The comments are removed, a line holding only a comment is dropped, and the `<pr
 
 `Oxmark::toHtml()` is the lower-level call of `ext-oxmark` 0.1: it returns only the HTML and highlights only with a catalog.
 
+## Symfony, Twig and Laravel
+
+`Oxmark\TwigMarkdown` makes Twig's [`markdown_to_html`](https://twig.symfony.com/doc/3.x/filters/markdown_to_html.html) filter render with Oxmark. It needs `twig/markdown-extra`, which this library does not install for you. In Symfony, with `twig/extra-bundle`, replace the default converter in `config/services.yaml`:
+
+```yaml
+services:
+    twig.markdown.default:
+        class: Oxmark\TwigMarkdown
+```
+
+Without Symfony, give it to Twig's runtime: `new MarkdownRuntime(new TwigMarkdown($renderer))`.
+
+The documentation has complete guides for [Symfony](https://oxmark.cigalis.fr/php/symfony) and [Laravel](https://oxmark.cigalis.fr/php/laravel).
+
 ## Development
 
 Use PHP 8.4 or 8.5 and Composer 2.8 or later on macOS or Linux. Build the extension from source ([instructions](https://github.com/oxmark/oxmark-php-ext#build-and-verify-from-source)), enable it in that PHP CLI, then run `composer install`.
