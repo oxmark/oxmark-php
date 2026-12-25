@@ -117,8 +117,6 @@ The other transformers of `@shikijs/transformers` change the rendering itself:
 
 The comments are removed, a line holding only a comment is dropped, and the `<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style these classes as the [Shiki documentation](https://shiki.style/packages/transformers) shows. Inline code is not annotated.
 
-`Oxmark::toHtml()` is the lower-level call of `ext-oxmark` 0.1: it returns only the HTML and highlights only with a catalog.
-
 ## Symfony, Twig and Laravel
 
 `Oxmark\TwigMarkdown` makes Twig's [`markdown_to_html`](https://twig.symfony.com/doc/3.x/filters/markdown_to_html.html) filter render with Oxmark. It needs `twig/markdown-extra`, which this library does not install for you. In Symfony, with `twig/extra-bundle`, replace the default converter in `config/services.yaml`:
