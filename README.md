@@ -24,8 +24,8 @@ the tracing JIT on for every engine, same machine, 2026-12-12:
 
 oxmark also highlights code and renders Mermaid diagrams, which neither
 library does. The [extension's README](https://github.com/oxmark/oxmark-php-ext#performance)
-has the full tables, the gains of oxlight 0.2.0 (×3.0 on highlighted code,
-once the extension moves to it) and the scripts to rerun them.
+has the full tables, the gains of oxlight 0.2.0 (×3.0 on highlighted code)
+and the scripts to rerun them.
 
 ## Installation
 
@@ -72,7 +72,7 @@ $page = $renderer->render($markdown);
 | `sanitize`, `tagfilter`, `unwrap` | `true` |
 | `dangerousUrls`: keep `javascript:` and similar URLs | `false` |
 | `mermaid`: `MermaidMode::Svg`, `Component` or `Off` | `Svg` |
-| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
+| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page; letters, digits, `-` and `_`, starting with a letter, such as `post-42` | derived from the Markdown |
 | `highlight`: highlight code blocks, with the embedded grammars or your catalog | `true` |
 | `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones; `autoDetect` needs a catalog | none |
 | `transformers`: list of `Transformer` cases for code annotations, see below | `[]` |
@@ -117,8 +117,6 @@ The other transformers of `@shikijs/transformers` change the rendering itself:
 
 The comments are removed, a line holding only a comment is dropped, and the `<pre>` gets `has-diff`, `has-highlighted` or `has-focused`. Style these classes as the [Shiki documentation](https://shiki.style/packages/transformers) shows. Inline code is not annotated.
 
-`Oxmark::toHtml()` is the lower-level call of `ext-oxmark` 0.1: it returns only the HTML and highlights only with a catalog.
-
 ## Symfony, Twig and Laravel
 
 `Oxmark\TwigMarkdown` makes Twig's [`markdown_to_html`](https://twig.symfony.com/doc/3.x/filters/markdown_to_html.html) filter render with Oxmark. It needs `twig/markdown-extra`, which this library does not install for you. In Symfony, with `twig/extra-bundle`, replace the default converter in `config/services.yaml`:
@@ -130,6 +128,8 @@ services:
 ```
 
 Without Symfony, give it to Twig's runtime: `new MarkdownRuntime(new TwigMarkdown($renderer))`.
+
+The filter returns only the HTML. `Transformer::StyleToClass` also needs the stylesheet in `$page->css`, so call `Renderer` directly to use it.
 
 The documentation has complete guides for [Symfony](https://oxmark.cigalis.fr/php/symfony) and [Laravel](https://oxmark.cigalis.fr/php/laravel).
 

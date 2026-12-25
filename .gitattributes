@@ -1,0 +1,11 @@
+# Left out of the archive that Composer installs.
+/.agents export-ignore
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.release-please-manifest.json export-ignore
+/AGENTS.md export-ignore
+/phpstan.dist.neon export-ignore
+/release-please-config.json export-ignore
+/stubs export-ignore
+/tests export-ignore

@@ -1,7 +1,9 @@
 name: Update extension
 
 # Opens a pull request that raises the ext-oxmark requirement whenever
-# oxmark/oxmark-php-ext publishes a new GitHub release.
+# oxmark/oxmark-php-ext publishes a new minor or major version. Patch releases
+# already satisfy ^X.Y.Z: requiring them would keep servers that have an
+# earlier patch from getting new versions of this library.
 
 on:
   schedule:
@@ -35,7 +37,7 @@ jobs:
           current=$(jq -r '.require["ext-oxmark"]' composer.json)
           wanted="^$version"
           echo "Latest release: $tag, required: $current"
-          if [ "$current" = "$wanted" ]; then
+          if [ "${current%.*}" = "${wanted%.*}" ]; then
             exit 0
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -47,6 +49,16 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
           CONSTRAINT: ${{ steps.release.outputs.constraint }}
         run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          # Pushing again would rerun CI for nothing and drop commits added by hand.
+          if [ -n "$number" ] && git fetch origin "$BRANCH"; then
+            proposed=$(git show FETCH_HEAD:composer.json | jq -r '.require["ext-oxmark"]')
+            if [ "${proposed%.*}" = "${CONSTRAINT%.*}" ]; then
+              echo "Pull request #$number already requires $proposed."
+              exit 0
+            fi
+          fi
+
           sed -i -E "s/(\"ext-oxmark\": *\")[^\"]*\"/\1${CONSTRAINT}\"/" composer.json
           test "$(jq -r '.require["ext-oxmark"]' composer.json)" = "$CONSTRAINT"
 
@@ -59,7 +71,6 @@ jobs:
           git commit -am "$title"
           git push --force origin "$BRANCH"
 
-          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
           if [ -n "$number" ]; then
             gh pr edit "$number" --title "$title" --body "$body"
           else

@@ -37,7 +37,11 @@ final readonly class RenderOptions
         public bool $tagfilter = true,
         public bool $unwrap = true,
         public MermaidMode $mermaid = MermaidMode::Svg,
-        /** Prefix of the Mermaid SVG ids; derived from the Markdown when null. */
+        /**
+         * Prefix of the Mermaid SVG ids; derived from the Markdown when null.
+         * 1 to 64 ASCII letters, digits, `-` or `_`, starting with a letter,
+         * such as `post-42`.
+         */
         public ?string $idPrefix = null,
         public bool $highlight = true,
         public ?array $catalog = null,
@@ -88,7 +92,7 @@ final readonly class RenderOptions
             'unwrap' => $this->unwrap,
             'mermaid' => $this->mermaid->value,
             'highlight' => $this->highlight,
-            'auto_detect' => $this->autoDetect,
+            'auto_detect' => $this->highlight && $this->autoDetect,
         ];
         $syntax = [
             'tables' => $this->tables,

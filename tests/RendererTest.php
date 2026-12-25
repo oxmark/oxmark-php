@@ -122,7 +122,7 @@ final class RendererTest extends TestCase
         $code = "```demo\nwake\n```\n";
 
         self::assertStringContainsString('class="shiki', Oxmark::render($code, new RenderOptions(catalog: $catalog, loadGrammar: $loader))->html);
-        $options = new RenderOptions(highlight: false, catalog: $catalog, loadGrammar: $loader);
+        $options = new RenderOptions(highlight: false, catalog: $catalog, loadGrammar: $loader, autoDetect: true);
         self::assertArrayNotHasKey('catalog', $options->toArray());
         self::assertStringNotContainsString('shiki', Oxmark::render($code, $options)->html);
     }
@@ -167,5 +167,88 @@ final class RendererTest extends TestCase
 
         self::assertCount(26, $options->toArray());
         self::assertStringContainsString('<h1', Oxmark::render('# x', $options)->html);
+    }
+
+    public function testSendsEachOptionUnderItsOwnKey(): void
+    {
+        $defaults = [
+            'preset' => 'comark',
+            'style' => 'comark',
+            'raw_html' => 'escape',
+            'sanitize' => true,
+            'dangerous_urls' => false,
+            'tagfilter' => true,
+            'unwrap' => true,
+            'mermaid' => 'svg',
+            'highlight' => true,
+            'auto_detect' => false,
+        ];
+        self::assertSame($defaults, (new RenderOptions())->toArray());
+
+        // One option at a time, so that two swapped options cannot hide.
+        $changes = [
+            [new RenderOptions(preset: Preset::Gfm), ['preset' => 'gfm']],
+            [new RenderOptions(style: HtmlStyle::CommonMark), ['style' => 'commonmark']],
+            [new RenderOptions(rawHtml: RawHtml::Omit), ['raw_html' => 'omit']],
+            [new RenderOptions(sanitize: false), ['sanitize' => false]],
+            [new RenderOptions(dangerousUrls: true), ['dangerous_urls' => true]],
+            [new RenderOptions(tagfilter: false), ['tagfilter' => false]],
+            [new RenderOptions(unwrap: false), ['unwrap' => false]],
+            [new RenderOptions(mermaid: MermaidMode::Off), ['mermaid' => 'off']],
+            [new RenderOptions(highlight: false), ['highlight' => false]],
+            [new RenderOptions(idPrefix: 'doc'), ['id_prefix' => 'doc']],
+            [new RenderOptions(tables: false), ['tables' => false]],
+            [new RenderOptions(strikethrough: false), ['strikethrough' => false]],
+            [new RenderOptions(tasklists: false), ['tasklists' => false]],
+            [new RenderOptions(autolinks: false), ['autolinks' => false]],
+            [new RenderOptions(headingIds: false), ['heading_ids' => false]],
+            [new RenderOptions(nestedHeadingIds: false), ['nested_heading_ids' => false]],
+            [new RenderOptions(footnotes: false), ['footnotes' => false]],
+            [new RenderOptions(components: false), ['components' => false]],
+            [new RenderOptions(attributes: false), ['attributes' => false]],
+            [new RenderOptions(frontmatter: false), ['frontmatter' => false]],
+            [new RenderOptions(alerts: false), ['alerts' => false]],
+            [new RenderOptions(html: false), ['html' => false]],
+        ];
+        foreach ($changes as [$options, $change]) {
+            self::assertSame([...$defaults, ...$change], $options->toArray());
+        }
+    }
+
+    public function testDefaultsAreSafeForUntrustedMarkdown(): void
+    {
+        $html = Oxmark::render("[link](javascript:alert)\n\n<b onclick=\"alert()\">bold</b>\n\n<script>alert()</script>\n")->html;
+
+        self::assertStringNotContainsString('javascript:', $html);
+        self::assertStringNotContainsString('onclick', $html);
+        self::assertStringNotContainsString('<script', $html);
+    }
+
+    public function testRawHtmlModes(): void
+    {
+        $render = static fn (RawHtml $mode): string => Oxmark::render('a <b>x</b>', new RenderOptions(html: false, rawHtml: $mode))->html;
+
+        self::assertStringContainsString('&lt;b&gt;', $render(RawHtml::Escape));
+        self::assertStringNotContainsString('b>', $render(RawHtml::Omit));
+        self::assertStringContainsString('<b>x</b>', $render(RawHtml::Allow));
+    }
+
+    public function testTheExtensionKnowsEveryEnumCase(): void
+    {
+        $options = [
+            ...array_map(static fn (Preset $case) => new RenderOptions(preset: $case), Preset::cases()),
+            ...array_map(static fn (HtmlStyle $case) => new RenderOptions(style: $case), HtmlStyle::cases()),
+            ...array_map(static fn (MermaidMode $case) => new RenderOptions(mermaid: $case), MermaidMode::cases()),
+            ...array_map(static fn (Transformer $case) => new RenderOptions(transformers: [$case]), Transformer::cases()),
+        ];
+        foreach ($options as $option) {
+            // An unknown name is a ValueError.
+            self::assertStringContainsString('<h1', Oxmark::render('# x', $option)->html);
+        }
+    }
+
+    public function testFrontmatterThatIsNotAMapping(): void
+    {
+        self::assertSame([], Oxmark::render("---\ntext\n---\n")->frontmatter());
     }
 }
