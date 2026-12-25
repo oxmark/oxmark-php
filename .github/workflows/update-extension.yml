@@ -47,6 +47,14 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
           CONSTRAINT: ${{ steps.release.outputs.constraint }}
         run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          # Pushing again would rerun CI for nothing and drop commits added by hand.
+          if [ -n "$number" ] && git fetch origin "$BRANCH" \
+            && [ "$(git show FETCH_HEAD:composer.json | jq -r '.require["ext-oxmark"]')" = "$CONSTRAINT" ]; then
+            echo "Pull request #$number already requires $CONSTRAINT."
+            exit 0
+          fi
+
           sed -i -E "s/(\"ext-oxmark\": *\")[^\"]*\"/\1${CONSTRAINT}\"/" composer.json
           test "$(jq -r '.require["ext-oxmark"]' composer.json)" = "$CONSTRAINT"
 
@@ -59,7 +67,6 @@ jobs:
           git commit -am "$title"
           git push --force origin "$BRANCH"
 
-          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
           if [ -n "$number" ]; then
             gh pr edit "$number" --title "$title" --body "$body"
           else
