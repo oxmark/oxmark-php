@@ -88,7 +88,7 @@ final readonly class RenderOptions
             'unwrap' => $this->unwrap,
             'mermaid' => $this->mermaid->value,
             'highlight' => $this->highlight,
-            'auto_detect' => $this->autoDetect,
+            'auto_detect' => $this->highlight && $this->autoDetect,
         ];
         $syntax = [
             'tables' => $this->tables,

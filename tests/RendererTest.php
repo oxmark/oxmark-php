@@ -122,7 +122,7 @@ final class RendererTest extends TestCase
         $code = "```demo\nwake\n```\n";
 
         self::assertStringContainsString('class="shiki', Oxmark::render($code, new RenderOptions(catalog: $catalog, loadGrammar: $loader))->html);
-        $options = new RenderOptions(highlight: false, catalog: $catalog, loadGrammar: $loader);
+        $options = new RenderOptions(highlight: false, catalog: $catalog, loadGrammar: $loader, autoDetect: true);
         self::assertArrayNotHasKey('catalog', $options->toArray());
         self::assertStringNotContainsString('shiki', Oxmark::render($code, $options)->html);
     }
