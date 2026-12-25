@@ -131,6 +131,8 @@ services:
 
 Without Symfony, give it to Twig's runtime: `new MarkdownRuntime(new TwigMarkdown($renderer))`.
 
+The filter returns only the HTML. `Transformer::StyleToClass` also needs the stylesheet in `$page->css`, so call `Renderer` directly to use it.
+
 The documentation has complete guides for [Symfony](https://oxmark.cigalis.fr/php/symfony) and [Laravel](https://oxmark.cigalis.fr/php/laravel).
 
 ## Development
