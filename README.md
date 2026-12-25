@@ -72,7 +72,7 @@ $page = $renderer->render($markdown);
 | `sanitize`, `tagfilter`, `unwrap` | `true` |
 | `dangerousUrls`: keep `javascript:` and similar URLs | `false` |
 | `mermaid`: `MermaidMode::Svg`, `Component` or `Off` | `Svg` |
-| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page | derived from the Markdown |
+| `idPrefix`: prefix of the Mermaid SVG ids, when a document appears twice on a page; letters, digits, `-` and `_`, starting with a letter, such as `post-42` | derived from the Markdown |
 | `highlight`: highlight code blocks, with the embedded grammars or your catalog | `true` |
 | `catalog`, `loadGrammar`, `autoDetect`: use your own grammars instead of the embedded ones; `autoDetect` needs a catalog | none |
 | `transformers`: list of `Transformer` cases for code annotations, see below | `[]` |
