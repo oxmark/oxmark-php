@@ -10,8 +10,8 @@ Use PHP 8.4 or 8.5 and Composer 2.8 or newer on macOS or Linux. Follow the exten
 
 - `composer install` installs the development tools and checks platform requirements.
 - `composer lint` validates the Composer manifest, checks PSR-12 formatting, and runs PHPStan at level max (`phpstan.dist.neon`, with the extension signatures in `stubs/`). Arguments after `composer lint --` go to PHPStan.
-- `composer fix` applies PSR-12 formatting and runs Rector when a `rector.php` or `rector.dist.php` configuration is present.
-- `composer test` runs PHPUnit when `tests/` exists and fails if PHPUnit finds no tests there.
+- `composer fix` applies PSR-12 formatting.
+- `composer test` runs PHPUnit and fails if it finds no tests in `tests/`.
 
 ## Coding Style & Naming Conventions
 
