@@ -24,8 +24,8 @@ the tracing JIT on for every engine, same machine, 2026-12-12:
 
 oxmark also highlights code and renders Mermaid diagrams, which neither
 library does. The [extension's README](https://github.com/oxmark/oxmark-php-ext#performance)
-has the full tables, the gains of oxlight 0.2.0 (×3.0 on highlighted code,
-once the extension moves to it) and the scripts to rerun them.
+has the full tables, the gains of oxlight 0.2.0 (×3.0 on highlighted code)
+and the scripts to rerun them.
 
 ## Installation
 
