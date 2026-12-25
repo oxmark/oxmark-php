@@ -25,7 +25,7 @@ Use PHPUnit 12 for new tests. Name test files `*Test.php` and use descriptive me
 
 `.github/workflows/ci.yml` runs on every pull request and on `main`. For PHP 8.4 and 8.5 it builds `ext-oxmark` at the `oxmark/oxmark-php-ext` tag matching the `ext-oxmark` requirement of `composer.json`, enables it, then runs `composer lint` and `composer test`. It runs on `ubuntu-24.04` because the extension's bindgen fails with the libclang of newer images. Run both scripts locally before pushing.
 
-`.github/workflows/update-extension.yml` checks the extension releases daily and opens a `build(deps)` pull request on the `deps/ext-oxmark` branch that raises the `ext-oxmark` requirement, then dispatches CI on it.
+`.github/workflows/update-extension.yml` checks the extension releases daily and opens a `build(deps)` pull request on the `deps/ext-oxmark` branch that raises the `ext-oxmark` requirement when a new minor or major version is out, then dispatches CI on it. Patch releases already satisfy the requirement: raise it by hand only when the library needs one.
 
 ## Commit & Pull Request Guidelines
 

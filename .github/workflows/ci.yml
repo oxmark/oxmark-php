@@ -42,8 +42,8 @@ jobs:
         env:
           REF: ${{ inputs.extension-ref }}
         run: |
-          # update-extension.yml keeps the requirement at ^X.Y.Z of the latest
-          # extension release, so vX.Y.Z is the extension this commit targets.
+          # The requirement is ^X.Y.Z, so vX.Y.Z is the oldest extension this
+          # commit supports.
           if [ -z "$REF" ]; then
             REF=v$(jq -r '.require["ext-oxmark"]' lib/composer.json | sed 's/^\^//')
           fi
