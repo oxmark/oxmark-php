@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.0](https://github.com/oxmark/oxmark-php/compare/v0.7.0...v0.8.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* Oxmark::toHtml() is removed. Use Oxmark::render($markdown)->html, which highlights code blocks by default.
+
+### Features
+
+* remove Oxmark::toHtml() and fix the audit findings ([#27](https://github.com/oxmark/oxmark-php/issues/27)) ([03b6829](https://github.com/oxmark/oxmark-php/commit/03b68296dddd0253557d322ec1ca93708242f849))
+
+
+### Bug Fixes
+
+* allow highlight off with autoDetect on ([03b6829](https://github.com/oxmark/oxmark-php/commit/03b68296dddd0253557d322ec1ca93708242f849))
+
+
+### Build
+
+* **deps:** require ext-oxmark ^0.6.3 ([#26](https://github.com/oxmark/oxmark-php/issues/26)) ([a15b989](https://github.com/oxmark/oxmark-php/commit/a15b989c7bf63d81379b1abeb6b4ac25da056993))
+
 ## [0.7.0](https://github.com/oxmark/oxmark-php/compare/v0.6.1...v0.7.0) (2026-12-23)
 
 
