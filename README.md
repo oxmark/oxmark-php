@@ -7,7 +7,7 @@
 
 Markdown rendering for PHP with inline Mermaid diagrams and Shiki syntax highlighting, powered by the native [`oxmark`](https://github.com/oxmark/oxmark-php-ext) extension.
 
-**Documentation:** [oxmark.cigalis.fr](https://oxmark.cigalis.fr/php/library), with migration guides from [league/commonmark](https://oxmark.cigalis.fr/migrate/league-commonmark) and [Parsedown](https://oxmark.cigalis.fr/migrate/parsedown).
+**Documentation:** [oxmark.org](https://oxmark.org/php/library), with migration guides from [league/commonmark](https://oxmark.org/migrate/league-commonmark) and [Parsedown](https://oxmark.org/migrate/parsedown).
 
 ## Performance
 
@@ -131,7 +131,7 @@ Without Symfony, give it to Twig's runtime: `new MarkdownRuntime(new TwigMarkdow
 
 The filter returns only the HTML. `Transformer::StyleToClass` also needs the stylesheet in `$page->css`, so call `Renderer` directly to use it.
 
-The documentation has complete guides for [Symfony](https://oxmark.cigalis.fr/php/symfony) and [Laravel](https://oxmark.cigalis.fr/php/laravel).
+The documentation has complete guides for [Symfony](https://oxmark.org/php/symfony) and [Laravel](https://oxmark.org/php/laravel).
 
 ## Development
 

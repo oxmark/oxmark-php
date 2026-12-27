@@ -3,9 +3,9 @@
     "description": "Markdown rendering with Mermaid diagrams and Shiki syntax highlighting, powered by a native PHP extension.",
     "type": "library",
     "license": "Apache-2.0",
-    "homepage": "https://oxmark.cigalis.fr/php/library",
+    "homepage": "https://oxmark.org/php/library",
     "support": {
-        "docs": "https://oxmark.cigalis.fr/php/library",
+        "docs": "https://oxmark.org/php/library",
         "issues": "https://github.com/oxmark/oxmark-php/issues",
         "source": "https://github.com/oxmark/oxmark-php"
     },
