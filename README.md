@@ -48,7 +48,7 @@ $page->headings;             // list<Oxmark\Heading>, for a table of contents
 $page->css;                  // the stylesheet of Transformer::StyleToClass, or null
 ```
 
-Code blocks are highlighted with the grammars embedded in the extension and the GitHub light and dark themes, and Mermaid fences become inline SVG. Rendering the same Markdown always gives the same HTML.
+Code blocks are highlighted with the grammars embedded in the extension and the GitHub light and dark themes, and Mermaid fences become inline SVG, drawn like Mermaid 13 in the Neo look. Rendering the same Markdown always gives the same HTML.
 
 Pass options to change the syntax or the output. Build a `Renderer` once and reuse it:
 
